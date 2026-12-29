@@ -21,16 +21,13 @@ export function Header() {
   }, []);
 
   const businessName = settings?.business_name || 'A.I.D AUTO KEY STORE';
-  const [shortBrand, ...rest] = businessName.split(' ');
-  const subBrand = rest.length ? rest.join(' ') : 'AUTO KEY STORE';
-
+  
   return (
     <>
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label={`${businessName} Home`}>
-            <b>{shortBrand}</b>
-            <small>{subBrand}</small>
+            <img src="/logo.jpg" alt={businessName} className="brand-logo" />
           </Link>
 
           <nav className="main-nav" aria-label="Primary navigation">
