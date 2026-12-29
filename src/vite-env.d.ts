@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly sheetsApiUrl: string;
+  readonly VITE_SHEETS_API_URL: string;
   readonly VITE_SITE_URL?: string;
 }
 

@@ -25,7 +25,7 @@ export function SetupNotice({
           </h1>
           <p style={{ color: 'var(--ink-muted)', fontSize: '0.94rem', marginBottom: 16 }}>
             {unconfigured
-              ? 'Set sheetsApiUrl in your .env file, then restart Vite.'
+              ? 'Set VITE_SHEETS_API_URL in your .env file, then restart Vite.'
               : message || 'Please verify the Sheets API URL and try again.'}
           </p>
           {onRetry && (

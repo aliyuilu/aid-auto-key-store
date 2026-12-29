@@ -1,10 +1,10 @@
 // Optional build-time sitemap updater.
-// Set sheetsApiUrl to include published product routes.
+// Set VITE_SHEETS_API_URL to include published product routes.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const siteUrl = (process.env.VITE_SITE_URL || 'https://aidautokeystore.com').replace(/\/$/, '');
-const sheetsApiUrl = 'https://script.google.com/macros/s/AKfycbx4pXx6un_qIS0xeQkmqhxEAWLSIcjKAilj2MyN957ALUJ8jFbaztLj_C6L6Xc4UxWC/exec';
+const sheetsApiUrl = process.env.VITE_SHEETS_API_URL; 
 
 const staticUrls = [
   { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0' },
@@ -16,8 +16,8 @@ const staticUrls = [
 async function run() {
   const urls = [...staticUrls];
 
-  if (sheetsApiUrl) {
-    const endpoint = new URL(sheetsApiUrl);
+  if (VITE_SHEETS_API_URL) {
+    const endpoint = new URL(VITE_SHEETS_API_URL);
     endpoint.searchParams.set('action', 'products');
     const response = await fetch(endpoint);
     if (!response.ok) throw new Error(`Sheets API request failed (${response.status})`);
@@ -43,7 +43,7 @@ async function run() {
     }
     console.log(`Included ${publishedCount} published products in sitemap.xml`);
   } else {
-    console.warn('sheetsApiUrl is not configured; writing static routes only.');
+    console.warn('VITE_SHEETS_API_URL is not configured; writing static routes only.');
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

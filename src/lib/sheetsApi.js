@@ -1,9 +1,9 @@
-const API_URL = import.meta.env.sheetsApiUrl;
+const API_URL = import.meta.env.VITE_SHEETS_API_URL;
 
-export const isSheetsConfigured = Boolean(import.meta.env.sheetsApiUrl);
+export const isSheetsConfigured = Boolean(import.meta.env.VITE_SHEETS_API_URL);
 
 function requireApiUrl() {
-  if (!API_URL?.trim()) throw new Error('sheetsApiUrl is not configured');
+  if (!API_URL?.trim()) throw new Error('VITE_SHEETS_API_URL is not configured');
   return API_URL.trim();
 }
 
